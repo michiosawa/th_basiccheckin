@@ -1,0 +1,28 @@
+<div class="container mx-auto">
+    <nav class="relative bg-gray-300 border border-dark h-20">
+        <div class="flex items-center justify-between h-20 px-4">
+
+            <%= link_to "東邦電設", admin_path, class: "text-5xl font-medium hover:text-white"  %>
+            <%= link_to Date.today, admin_workday_path(id: Date.today), class: "text-5xl font-medium hover:text-white"  %>
+            <%= link_to "作業員", admin_workers_path, class: "text-5xl font-medium hover:text-white"  %>
+            <%= link_to "新作業員", new_admin_worker_path, class: "text-5xl font-medium hover:text-white"  %>
+            <%= button_to "Sign Out", destroy_user_session_path, method: :delete %>
+
+        </div>
+    </nav>
+
+    <div class="grid grid-cols-7 gap-2 text-center text-3xl mb-2 mt-3">
+        <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+    </div>
+
+    <div class="grid grid-cols-7 gap-2 " id="calendar-grid">
+        <% @weeks["weeks"].each do |m| %>
+            <% m.each do |d| %>
+                <%= link_to  admin_workday_path(id: Date.parse(d)), class: "h-30 date-cell text-center rounded-full hover:bg-blue-100 " do %>
+                    <span class="text-2xl text-gray-500"><%= d %> </span>
+                <% end %>
+            <% end %>
+        <% end %>
+    </div><!-- Example Clickable Date Divs -->
+
+</div>

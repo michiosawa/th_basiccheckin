@@ -1,0 +1,74 @@
+<div class="container mx-auto">
+    <nav class="relative bg-gray-300 border border-dark h-20">
+        <div class="flex items-center justify-between h-20 px-4">
+
+            <%= link_to "東邦電設", admin_path %>
+            <%= link_to Date.today, admin_workday_path %>
+            <%= link_to "作業員", admin_workers_path %>
+            <%= link_to "新作業員", new_admin_worker_path %>
+            <%= button_to "Sign Out", destroy_user_session_path, method: :delete %>
+
+        </div>
+    </nav>
+
+        <div class="border border-dark mt-1">
+        <table class="border border-dark w-full table-fixed ">
+            <thead>
+                <tr>
+                    <th class="border border-dark">会社名</th>
+                    <th class="border border-dark">作業員</th>
+                    <th class="border border-dark">出/帰</th>
+                    <th class="border border-dark">良く眠りましたか？</th>
+                    <th class="border border-dark">朝食を食べましたか？</th>
+                    <th class="border border-dark">体調は悪くありませんか？</th>
+                    <th class="border border-dark">二日酔いではありませんか？</th>
+                    <th class="border border-dark">体温</th>
+                    <th class="border border-dark">血圧</th>
+                    <th class="border border-dark">水分・塩分補給を行いましたか？</th>
+                    <th class="border border-dark">昼食を食べましたか？</th>
+                    <th class="border border-dark">吐気・めまい等はありませんか？</th>
+                    <th class="border border-dark">手や足にシビレはありませんか？</th>
+                    <th class="border border-dark">体温</th>
+                    <th class="border border-dark">血圧</th>
+                    <th class="border border-dark">飲酒</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if @entries %>
+                    <% @entries.each do |e| %>
+                        <tr> 
+                            <% w = Worker.find(e.worker_id) %>
+                            <td class="border border-dark text-center"><%= w.company %></td>
+                            <td class="border border-dark text-center"><%= w.name %></td>
+                            <td class="border border-dark text-center"><%= e.checkin.strftime("%H:%M") %> - <%= e.checkout.strftime("%H:%M") %></td>
+                            <% hc = e.healthcheck.split %>
+                            <% hc.each do |ch| %>
+                                <td class="border border-dark text-center">
+                                <% if ch == "0" %>
+                                    X
+                                <% elsif ch =="1" %>
+                                    O
+                                <% else %>
+                                    <%= ch %>
+                                <% end %>
+                                </td>
+                            <% end %>
+                        </tr>
+                    <% end %>
+                <% else %>
+                    <div class="card p-1 m-3">hello world!</div>
+                <% end %>
+            </tbody>
+        </table>
+    </div>
+
+
+</div>
+
+<div class="container border border-dark">
+    <% if @workday %>
+        <h1><%= puts @workday.id %></h1>
+    <% else %>
+        <h1>No Workday Found</h1>
+    <% end %>
+</div>

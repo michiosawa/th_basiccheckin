@@ -1,0 +1,29 @@
+<div class="container mx-auto">
+    <nav class="relative bg-gray-300 border border-dark h-20">
+        <div class="flex items-center justify-between h-20 px-4">
+
+            <%= link_to "東邦電設", admin_path, class: "text-5xl font-medium hover:text-white"  %>
+            <%= link_to Date.today, admin_workday_path(id: Date.today), class: "text-5xl font-medium hover:text-white"  %>
+            <%= link_to "作業員", admin_workers_path, class: "text-5xl font-medium hover:text-white"  %>
+            <%= link_to "新作業員", new_admin_worker_path, class: "text-5xl font-medium hover:text-white"  %>
+            <%= button_to "Sign Out", destroy_user_session_path, method: :delete %>
+
+        </div>
+    </nav>
+    <div class="container border border-dark">
+
+        <div class="m-1 p-3">
+            <%= form_with url: update_admin_worker_path, model: @worker, method: :patch do |f| %>
+                <%= f.label :company, "班名" %>
+                <%= f.text_field :company, class: "bg-gray-200" %> |
+                <%= f.label :name, "氏名" %>
+                <%= f.text_field :name, class: "bg-gray-200" %> |
+                <%= f.label :active, "有効" %>
+                <%= f.check_box :active %> |
+                <%= f.submit "更新", class: "bg-blue-200 rounded" %>
+            <% end %>
+            <%= link_to "delete", destroy_admin_worker_path(@worker), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "bg-red-300 rounded" %> <br>
+        </div>
+
+    </div>
+</div>

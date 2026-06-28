@@ -1,0 +1,29 @@
+<div class="container mx-auto">
+    <nav class="relative bg-gray-300 border border-dark h-20">
+        <div class="flex items-center justify-between h-20 px-4">
+
+            <%= link_to "東邦電設", admin_path, class: "text-5xl font-medium hover:text-white"  %>
+            <%= link_to Date.today, admin_workday_path(id: Date.today), class: "text-5xl font-medium hover:text-white"  %>
+            <%= link_to "作業員", admin_workers_path, class: "text-5xl font-medium hover:text-white"  %>
+            <%= link_to "新作業員", new_admin_worker_path, class: "text-5xl font-medium hover:text-white"  %>
+            <%= button_to "Sign Out", destroy_user_session_path, method: :delete %>
+
+        </div>
+    </nav>
+
+    <br>
+
+    <div class="container border border-dark">
+        <div class="card m-1 p-3">
+            <%= form_with model: @workday, url: update_admin_workday_path(@workday), method: :patch do |f| %>
+                <%= f.label :m1, "Start Time" %>
+                <%= f.text_field :m1, value: @start %>
+                <%= f.label :m2, "End Time" %>
+                <%= f.text_field :m2, value: @end %>
+                <%= f.label :overtime, "Overtime" %>
+                <%= f.number_field :overtime, value: @overtime %>
+                <%= f.submit "更新" %>
+            <% end %>
+        </div>
+    </div>
+</div>

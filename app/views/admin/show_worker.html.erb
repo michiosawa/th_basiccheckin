@@ -1,0 +1,56 @@
+<div class="container mx-auto">
+    <nav class="relative bg-gray-300 border border-dark h-20">
+        <div class="flex items-center justify-between h-20 px-4">
+
+            <%= link_to "東邦電設", admin_path, class: "text-5xl font-medium hover:text-white"  %>
+            <%= link_to Date.today, admin_workday_path(id: Date.today), class: "text-5xl font-medium hover:text-white"  %>
+            <%= link_to "作業員", admin_workers_path, class: "text-5xl font-medium hover:text-white"  %>
+            <%= link_to "新作業員", new_admin_worker_path, class: "text-5xl font-medium hover:text-white"  %>
+            <%= button_to "Sign Out", destroy_user_session_path, method: :delete %>
+
+        </div>
+    </nav>
+
+    <div class="border border-dark mt-2">
+        <div class="grid grid-cols-2 gap-2 p-2">
+            <div>
+                <span class="text-4xl p-2">
+                    名前:  <b><%= @worker.name %></b>
+                    所属:  <b><%= @worker.company %></b>
+                    <% if @worker.active %>
+                        状態:  <b>有効</b>
+                    <% else %>
+                        状態:  <b>無効</b>  
+                    <% end %>
+                </span>
+                <br>
+                <br>
+                <span class="mt-4 text-3xl p-3">
+                    <%= link_to "New Workday", new_admin_workday_path(@worker.id), class: "bg-blue-200 rounded" %>
+                    <%= link_to "Edit", edit_admin_worker_path(@worker), class: "bg-blue-200 rounded" %>
+                    <%= link_to "Delete", destroy_admin_worker_path(@worker), data: {turbo_method: :delete, turbo_confirm: "Are you sure?"}, class: "bg-red-300 rounded" %>
+                </span>
+            </div>
+            <div>
+                <% url = "http://#{@lan_ip}:3000/workers/#{@worker.id}" %>
+                <% qrcode = RQRCode::QRCode.new(url) %>
+                <%= qrcode.as_svg(color: "000", module_size: 5).html_safe %>
+            </div>
+        </div>
+        <div class="mt-4 text-3xl p-3">
+            <% @workdays.each do |workday| %>
+                <p>
+                    <b>日付: <%= link_to workday.date.strftime("%m / %d"), edit_admin_workday_path(workday), class: "bg-blue-200 rounded" %>
+                        - 出勤時間: <%= workday.checkin.strftime("%H:%M") %> - <%= workday.checkout.strftime("%H:%M") %>
+                        <% if workday.overtime %>
+                            - 残業時間: <%= workday.overtime %>
+                        <% end %>
+                        </b>
+                </p>
+            <% end %>
+        </div>
+    </div>
+
+
+</div>
+

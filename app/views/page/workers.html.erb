@@ -1,0 +1,18 @@
+<div class="container mx-auto">
+    <nav class="relative bg-gray-300 border border-dark h-20">
+        <div class="flex items-center justify-between h-20 px-4">
+            <%= link_to "東邦電設", admin_path, class: "text-5xl font-medium hover:text-white" %>
+            <div class="text-5xl font-medium"><%= Date.today %></div>
+            <%= link_to "戻る", root_path, class: "text-5xl font-medium hover:text-white" %>
+        </div>
+    </nav>
+
+    <div class="container border border-dark mt-2">
+        <% @workers.each do |worker| %>
+            <div class="text-3xl p-1 mx-3">
+                <h1><%= link_to "#{worker.company} - #{worker.name}", worker_path(worker.id)  %></h1>
+            </div>
+        <% end %>
+    </div>
+
+</div>
