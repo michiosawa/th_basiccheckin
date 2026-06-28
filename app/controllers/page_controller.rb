@@ -27,6 +27,7 @@ class PageController < ApplicationController
   def start_workday
     @worker = Worker.find(params[:id])
     time = Time.new
+    p time
     hc = [ "0" ] * 13
     hc[0] = workday_params[:m1]
     hc[1] = workday_params[:m2]
@@ -41,7 +42,7 @@ class PageController < ApplicationController
     else
       @workday = Workday.new(
         date: Date.today,
-        checkin: time,
+        checkin: time.strftime("%H:%M"),
         # start: checkin_time,          # uncomment if you want this field
         worker_id: @worker.id,          # better to use worker_id
         healthcheck: hc.join(" ")
@@ -60,7 +61,7 @@ class PageController < ApplicationController
     time = Time.new
     st = "#{time.hour}:#{time.min}"
 
-    if time > Time.parse("16:00") && Time.parse(st) < Time.parse("17:00")
+    if time > Time.parse("16:00") && time < Time.parse("17:00")
       time = Time.parse("17:00")
     end
 
@@ -75,7 +76,7 @@ class PageController < ApplicationController
     hc[10] = workday_params[:temp]
     hc[11] = "#{workday_params[:maxp]}/#{workday_params[:minp]}"
     if @workday
-      @workday.checkout = time
+      @workday.checkout = time.strftime("%H:%M")
       @workday.healthcheck = hc.join(" ")
       @workday.save
       redirect_to worker_path(@worker)

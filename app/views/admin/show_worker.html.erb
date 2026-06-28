@@ -41,7 +41,7 @@
             <% @workdays.each do |workday| %>
                 <p>
                     <b>日付: <%= link_to workday.date.strftime("%m / %d"), edit_admin_workday_path(workday), class: "bg-blue-200 rounded" %>
-                        - 出勤時間: <%= workday.checkin.strftime("%H:%M") %> - <%= workday.checkout.strftime("%H:%M") %>
+                        - 出勤時間: <%= workday.checkin %> - <%= workday.checkout %>
                         <% if workday.overtime %>
                             - 残業時間: <%= workday.overtime %>
                         <% end %>

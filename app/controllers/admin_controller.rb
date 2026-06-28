@@ -78,9 +78,9 @@ before_action :authenticate_user!
 
     @check_workday = Workday.find_by(worker_id: params[:id], date: wday_parse)
 
-    cin = Time.zone.parse("#{workday_params[:date]} / 08:00").getlocal
+    cin = "08:00"
 
-    cout = Time.zone.parse("#{workday_params[:date]} / 17:00").getlocal
+    cout = "17:00"
 
     if @check_workday
       redirect_to admin_worker_path(params[:id]), alert: "Workday for this date already exists."
@@ -108,7 +108,8 @@ before_action :authenticate_user!
   def update_workday
     @workday = Workday.find(params[:id])
     @update = {
-      checkin: "#{workday_params[:m1]} - #{workday_params[:m2]}",
+      checkin: "#{workday_params[:m1]}",
+      checkout: "#{workday_params[:m2]}",
       overtime: workday_params[:overtime]
     }
     if @workday.update(@update)

@@ -24,8 +24,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_28_040747) do
   end
 
   create_table "workdays", force: :cascade do |t|
-    t.datetime "checkin"
-    t.datetime "checkout"
+    t.string "checkin"
+    t.string "checkout"
     t.datetime "created_at", null: false
     t.datetime "date"
     t.string "healthcheck"
